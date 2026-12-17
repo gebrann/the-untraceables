@@ -1,14 +1,14 @@
 # The Untraceables
 
-An interactive web explorable about cryptography—taking players from easily broken ancient ciphers to modern, unbreakable one-way math.
+An interactive web explorable about cryptography, taking players from easily broken ancient ciphers to modern, unbreakable one-way math.
 
 Built for the **Hack Club Explorables Challenge**.
 
 ## Playable Chapters
 
-1. **The Caesar Shift** — Drag an interactive shift slider to brute-force an intercepted message and see why simple alphabet shifts fail in seconds.
-2. **Frequency Analysis** — Use a live letter-frequency bar chart to spot patterns (`E`, `T`, `H`) and crack a scrambled substitution cipher.
-3. **One-Way Trapdoors (Diffie-Hellman)** — Mix secret paint colors with a public base color to see how two people can create an identical shared secret right in front of an eavesdropper.
+1. **The Caesar Shift** - Drag an interactive shift slider to brute-force an intercepted message and see why simple alphabet shifts fail in seconds.
+2. **Frequency Analysis** - Use a live letter-frequency bar chart to spot patterns (`E`, `T`, `H`) and crack a scrambled substitution cipher.
+3. **One-Way Trapdoors (Diffie-Hellman)** - Mix secret paint colors with a public base color to see how two people can create an identical shared secret right in front of an eavesdropper.
 
 ## Tech Stack
 
