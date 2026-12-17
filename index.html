@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Untraceables - An Interactive Cryptography Explorable</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>The Untraceables</h1>
+      <p class="subtitle">How humanity went from easily cracked codes to unbreakable math.</p>
+    </header>
+
+    <section class="chapter">
+      <span class="chapter-tag">Chapter 01 // The Caesar Shift</span>
+      <h2>Every Secret Has a Pattern</h2>
+      <p>
+        Two thousand years ago, Julius Caesar hid military orders by shifting every letter in the alphabet forward by a secret number. Drag the slider below to test all 26 shifts and intercept the hidden message.
+      </p>
+      <div class="sandbox">
+        <div class="controls">
+          <label for="caesar-slider">Alphabet Shift:</label>
+          <input type="range" id="caesar-slider" min="0" max="25" value="0" />
+          <span class="badge" id="shift-val">+0</span>
+        </div>
+        <div class="cipher-box" id="caesar-output"></div>
+        <div class="status" id="caesar-status">Status: Encrypted (Try shifting the letters)</div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <span class="chapter-tag">Chapter 02 // Frequency Analysis</span>
+      <h2>Why Random Scrambles Still Fail</h2>
+      <p>
+        Instead of a simple shift, what if we scramble the alphabet randomly? There are 400 septillion possible keys-impossible to guess by brute force. Yet spies crack it in minutes using <strong>Frequency Analysis</strong>. In English, the letter <strong>E</strong> appears most often (~12%), followed by <strong>T</strong> and <strong>A</strong>.
+      </p>
+      <p>
+        Look at the tallest bars in the intercepted message below and substitute the top cipher letters to reveal the hidden phrase:
+      </p>
+      <div class="sandbox">
+        <div class="freq-grid" id="freq-chart"></div>
+        <div class="swap-row" id="swap-inputs"></div>
+        <div class="cipher-box" id="freq-output"></div>
+        <div class="status" id="freq-status">Hint: The tallest bar in the chart is probably 'E'.</div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <span class="chapter-tag">Chapter 03 // One-Way Trapdoors</span>
+      <h2>Sharing a Secret in Public</h2>
+      <p>
+        Modern encryption solves the spy problem using <strong>one-way math</strong>-actions that are easy to do forward, but virtually impossible to reverse. Imagine mixing paint instead of numbers: anyone watching in public sees the mixed colors, yet neither spy ever sends their private base color.
+      </p>
+      <p>
+        Pick a secret color for <strong>Alice</strong> and <strong>Bob</strong>. Even though they swap their public mixtures right in front of an eavesdropper, both arrive at the exact same shared secret!
+      </p>
+      <div class="sandbox">
+        <div class="swatch-row">
+          <div class="swatch" style="background: rgb(255, 220, 60);"></div>
+          <span><strong>Public Base Color:</strong> Bright Yellow (Visible to everyone, including hackers)</span>
+        </div>
+        <div class="mix-stage">
+          <div class="actor-card">
+            <h3>Alice's Side</h3>
+            <label>Alice's Secret Color:
+              <input type="color" id="alice-secret" value="#ff2a6d" />
+            </label>
+            <div class="swatch-row">
+              <div class="swatch" id="alice-public-swatch"></div>
+              <span>Public Mix (Sent over internet)</span>
+            </div>
+          </div>
+          <div class="actor-card">
+            <h3>Bob's Side</h3>
+            <label>Bob's Secret Color:
+              <input type="color" id="bob-secret" value="#05d9e8" />
+            </label>
+            <div class="swatch-row">
+              <div class="swatch" id="bob-public-swatch"></div>
+              <span>Public Mix (Sent over internet)</span>
+            </div>
+          </div>
+        </div>
+        <div class="final-secret">
+          <div class="swatch-row" style="margin:0;">
+            <div class="swatch" id="shared-alice"></div>
+            <span>Alice's Final Secret</span>
+          </div>
+          <div class="status solved">✓ Identical Shared Key Created Without Ever Sending Secrets!</div>
+          <div class="swatch-row" style="margin:0;">
+            <div class="swatch" id="shared-bob"></div>
+            <span>Bob's Final Secret</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
