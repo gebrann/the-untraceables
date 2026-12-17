@@ -1,26 +1,16 @@
 # The Untraceables
 
-An interactive web explorable about cryptography, taking players from easily broken ancient ciphers to modern, unbreakable one-way math.
+An interactive cryptography guide built for Hack Club's Explorables Challenge.
 
-Built for the **Hack Club Explorables Challenge**.
+## Chapters
 
-## Playable Chapters
+1. **Caesar Shift** — Slide through all 26 shifts to decode an intercepted note.
+2. **Frequency Analysis** — Spot common letters on a live chart to crack a scrambled cipher.
+3. **One-Way Trapdoors** — Mix paint colors to see how public exchanges create a shared secret.
+4. **Cipher Playground** — Encode custom messages or brute-force all 26 shifts with one click.
 
-1. **The Caesar Shift** - Drag an interactive shift slider to brute-force an intercepted message and see why simple alphabet shifts fail in seconds.
-2. **Frequency Analysis** - Use a live letter-frequency bar chart to spot patterns (`E`, `T`, `H`) and crack a scrambled substitution cipher.
-3. **One-Way Trapdoors (Diffie-Hellman)** - Mix secret paint colors with a public base color to see how two people can create an identical shared secret right in front of an eavesdropper.
+## Stack & Setup
 
-## Tech Stack
+Built with vanilla HTML, CSS, and JavaScript—no external dependencies or AI assets.
 
-- Vanilla HTML5
-- CSS3 (Custom Properties & CSS Grid)
-- Vanilla JavaScript (Zero external libraries or AI-generated assets)
-
-## Running Locally
-
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/gebrann/the-untraceables.git
-   ```
-2. Open `index.html` directly in any modern web browser.
-
+Clone [the repository](https://github.com/gebrann/the-untraceables) and open `index.html`, or play on [the live site](https://the-untraceables.pages.dev/).

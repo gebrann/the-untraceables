@@ -96,6 +96,31 @@
         </div>
       </div>
     </section>
+    <section class="chapter">
+      <span class="chapter-tag">Chapter 04 // Cipher Playground</span>
+      <h2>Build &amp; Crack Your Own Secrets</h2>
+      <p>
+        Now it is your turn. Type any message below to scramble it with your own Caesar shift, or paste an encrypted code and hit <strong>Auto-Crack All 26 Shifts</strong> to see how fast a computer breaks it.
+      </p>
+
+      <div class="sandbox">
+        <div class="controls">
+          <label for="lab-input" style="width: 100%; font-weight: bold;">Your Message or Ciphertext:</label>
+          <textarea id="lab-input" rows="2" placeholder="Type a secret message here..."></textarea>
+        </div>
+
+        <div class="controls">
+          <label for="lab-slider">Shift Key:</label>
+          <input type="range" id="lab-slider" min="0" max="25" value="3" />
+          <span class="badge" id="lab-shift-val">+3</span>
+          <button type="button" id="lab-crack-btn" class="btn-action">Auto-Crack All 26 Shifts</button>
+        </div>
+
+        <div class="cipher-box" id="lab-output">Type something above to see it encrypted...</div>
+        <div id="lab-crack-list" class="crack-grid" hidden></div>
+      </div>
+    </section>
+
   </div>
 
   <script src="app.js"></script>

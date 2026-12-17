@@ -163,3 +163,51 @@ function updateColors() {
 aliceInput.addEventListener("input", updateColors);
 bobInput.addEventListener("input", updateColors);
 updateColors();
+
+// chapetr 4
+const labInput = document.getElementById("lab-input");
+const labSlider = document.getElementById("lab-slider");
+const labShiftVal = document.getElementById("lab-shift-val");
+const labOutput = document.getElementById("lab-output");
+const labCrackBtn = document.getElementById("lab-crack-btn");
+const labCrackList = document.getElementById("lab-crack-list");
+
+function shiftBothCases(str, amount) {
+  return str.replace(/[a-zA-Z]/g, (char) => {
+    const base = char <= "Z" ? 65 : 97;
+    const code = char.charCodeAt(0) - base;
+    return String.fromCharCode(((code + amount) % 26 + 26) % 26 + base);
+  });
+}
+
+function updateLab() {
+  const val = parseInt(labSlider.value, 10);
+  labShiftVal.textContent = "+" + val;
+  const raw = labInput.value;
+
+  if (!raw.trim()) {
+    labOutput.textContent = "Type something above to see it encrypted...";
+    labCrackList.hidden = true;
+    return;
+  }
+
+  labOutput.textContent = shiftBothCases(raw, val);
+}
+
+labCrackBtn.addEventListener("click", () => {
+  const raw = labInput.value.trim();
+  if (!raw) return;
+
+  labCrackList.innerHTML = "";
+  labCrackList.hidden = false;
+
+  for (let i = 0; i < 26; i++) {
+    const item = document.createElement("div");
+    item.className = "crack-item";
+    item.innerHTML = "<strong>Shift +" + i + ":</strong> " + shiftBothCases(raw, i);
+    labCrackList.appendChild(item);
+  }
+});
+
+labInput.addEventListener("input", updateLab);
+labSlider.addEventListener("input", updateLab);
